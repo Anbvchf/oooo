@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陪诊通 — 智能陪诊服务平台</title>
+<style>
+:root {
+  --purple-900: #1A0533;
+  --purple-800: #2D0F4C;
+  --purple-700: #3D1A63;
+  --purple-600: #4F257D;
+  --purple-500: #603296;
+  --purple-400: #7B4BB8;
+  --purple-300: #9E7AD4;
+  --purple-200: #C9B3E8;
+  --purple-100: #EDE5F8;
+  --purple-50: #F8F5FD;
+
+  --gold-500: #C8A44E;
+  --gold-400: #D4AF37;
+  --gold-300: #E3C560;
+  --gold-200: #F0D97A;
+  --gold-100: #F8ECC0;
+  --gold-50: #FCF7E6;
+
+  --red: #E84040;
+  --red-light: #FDE8E8;
+  --green: #22A06B;
+  --green-light: #DCF5E8;
+  --blue: #3D7FE8;
+  --blue-light: #E4EDFD;
+
+  --bg: #F5F3FA;
+  --surface: #FFFFFF;
+  --border: #E2DCF0;
+  --text: #1C0F30;
+  --text-secondary: #6B5F80;
+  --text-muted: #A095B8;
+
+  --shadow-sm: 0 1px 3px rgba(45,15,76,.06);
+  --shadow: 0 4px 12px rgba(45,15,76,.08),0 2px 4px rgba(45,15,76,.04);
+  --shadow-lg: 0 10px 30px rgba(45,15,76,.12),0 4px 10px rgba(45,15,76,.06);
+  --shadow-gold: 0 4px 16px rgba(200,164,78,.25);
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 7px;
+  --transition: .25s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  background:#EAE5F5;color:var(--text);line-height:1.6;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button{cursor:pointer;font-family:inherit}
+input,select,textarea{font-family:inherit}
+
+.app-container{max-width:500px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;box-shadow:var(--shadow-lg)}
+@media(min-width:768px){.app-container{max-width:500px;border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(160deg,var(--purple-900) 0%,#2A0B4E 25%,var(--purple-700) 50%,var(--purple-600) 85%,#3A1B7A 100%);
+  padding:36px 20px 30px;text-align:center;color:#fff;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-40px;right:-30px;width:140px;height:140px;
+  background:radial-gradient(circle,rgba(212,175,55,.18),transparent 70%);border-radius:50%;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-20px;left:-40px;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(212,175,55,.10),transparent 70%);border-radius:50%;
+}
+.hero-badge{
+  display:inline-block;padding:4px 16px;background:rgba(212,175,55,.18);
+  border:1px solid rgba(212,175,55,.35);border-radius:20px;font-size:12px;
+  color:var(--gold-300);margin-bottom:14px;position:relative;z-index:1;
+}
+.hero-team{font-size:24px;font-weight:700;margin-bottom:4px;position:relative;z-index:1;letter-spacing:.5px}
+.hero-sub{font-size:13px;opacity:.8;position:relative;z-index:1}
+.hero-stats{
+  display:flex;justify-content:center;gap:28px;margin-top:20px;position:relative;z-index:1;
+}
+.hero-stat{text-align:center}
+.hero-stat .hs-val{font-size:22px;font-weight:700;color:var(--gold-400)}
+.hero-stat .hs-label{font-size:11px;opacity:.65;margin-top:2px}
+
+/* ===== TOP NAV ===== */
+.top-nav{
+  display:flex;align-items:center;padding:10px 16px;gap:10px;background:var(--surface);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;
+}
+.top-nav .brand{font-weight:700;font-size:15px;color:var(--purple-700);flex:1}
+.top-nav .nav-btn{
+  background:none;border:none;font-size:13px;color:var(--purple-500);font-weight:500;
+  padding:6px 12px;border-radius:20px;transition:var(--transition);
+}
+.top-nav .nav-btn:hover{background:var(--purple-100)}
+.top-nav .nav-btn.primary{background:var(--gold-400);color:var(--purple-900);font-weight:600}
+
+/* ===== TAB BAR ===== */
+.tab-bar{
+  display:flex;background:var(--surface);border-bottom:1px solid var(--border);
+  padding:0 4px;position:sticky;top:48px;z-index:49;
+}
+.tab-bar button{
+  flex:1;padding:13px 8px;text-align:center;font-size:14px;font-weight:500;
+  border:none;background:none;color:var(--text-muted);transition:var(--transition);
+  border-bottom:2.5px solid transparent;margin-bottom:-1px;
+}
+.tab-bar button.active{color:var(--purple-700);border-bottom-color:var(--gold-400);font-weight:600}
+
+/* ===== RESOURCE CARDS ===== */
+.section{padding:12px 16px}
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res-card{
+  background:var(--surface);border-radius:var(--radius);padding:14px;
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:var(--transition);
+  border:2px solid transparent;position:relative;overflow:hidden;
+}
+.res-card:hover{box-shadow:var(--shadow);border-color:var(--purple-200)}
+.res-card.selected{
+  border-color:var(--gold-400);background:var(--gold-50);
+  box-shadow:var(--shadow-gold);
+}
+.res-card .chk{
+  position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;
+  background:var(--gold-400);color:#fff;display:none;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+}
+.res-card.selected .chk{display:flex}
+.res-card .rc-avatar{
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:20px;font-weight:600;margin-bottom:10px;flex-shrink:0;
+}
+.res-card .rc-name{font-size:14px;font-weight:600;margin-bottom:3px;line-height:1.3}
+.res-card .rc-meta{font-size:11px;color:var(--text-secondary);margin-bottom:2px}
+.res-card .rc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+
+.tag{
+  display:inline-flex;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:500;
+}
+.tag-purple{background:var(--purple-100);color:var(--purple-600)}
+.tag-gold{background:var(--gold-100);color:#8B6914}
+.tag-green{background:var(--green-light);color:var(--green)}
+.tag-red{background:var(--red-light);color:var(--red)}
+
+/* Green Channel special */
+.green-card{
+  background:linear-gradient(135deg,#F0FDF5,#DCFCE7);border:1.5px solid #86EFAC;
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);
+  transition:var(--transition);cursor:pointer;margin-bottom:10px;
+}
+.green-card:hover{box-shadow:var(--shadow)}
+.green-card .gc-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.green-card .gc-icon{
+  width:42px;height:42px;border-radius:var(--radius-xs);background:linear-gradient(135deg,#22C55E,#16A34A);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;
+}
+.green-card .gc-name{font-weight:600;font-size:15px;color:#14532D}
+.green-card .gc-meta{font-size:12px;color:#4D7C5A}
+.green-card .gc-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.green-card .gc-price{font-size:18px;font-weight:700;color:var(--green)}
+.green-card .gc-tag{font-size:11px;color:#166534;background:#BBF7D0;padding:3px 10px;border-radius:12px}
+
+/* Service list card */
+.svc-card{
+  background:var(--surface);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow-sm);margin-bottom:10px;transition:var(--transition);
+  border-left:4px solid var(--purple-500);cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+}
+.svc-card:hover{box-shadow:var(--shadow);border-left-color:var(--gold-400)}
+.svc-card.selected{border-left-color:var(--gold-400);background:var(--gold-50);box-shadow:var(--shadow-gold)}
+.svc-card .svc-info{flex:1}
+.svc-card .svc-name{font-size:15px;font-weight:600;margin-bottom:3px}
+.svc-card .svc-desc{font-size:12px;color:var(--text-secondary)}
+.svc-card .svc-price{font-size:18px;font-weight:700;color:var(--red);flex-shrink:0;margin-left:12px}
+.svc-card .svc-select{
+  width:24px;height:24px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;
+  margin-left:12px;transition:var(--transition);
+}
+.svc-card.selected .svc-select{border-color:var(--gold-400);background:var(--gold-400);position:relative}
+.svc-card.selected .svc-select::after{content:'✓';color:#fff;font-size:12px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-weight:700}
+
+/* ===== SELECTED BAR ===== */
+.selected-bar{
+  margin:0 16px 12px;background:var(--surface);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--purple-100);
+}
+.selected-bar .sb-group{margin-bottom:10px}
+.selected-bar .sb-group:last-child{margin-bottom:0}
+.selected-bar .sb-group-label{font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.selected-bar .sb-group-label .dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.selected-bar .sb-group-label .dot.doc{background:var(--purple-500)}
+.selected-bar .sb-group-label .dot.svc{background:var(--gold-400)}
+.selected-bar .sb-group-label .dot.grn{background:var(--green)}
+.selected-bar .sb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.selected-bar .sb-chip{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;
+  background:var(--gold-50);border:1px solid var(--gold-300);border-radius:16px;
+  font-size:12px;color:#8B6914;font-weight:500;
+}
+.selected-bar .sb-chip .rm{font-size:14px;cursor:pointer;opacity:.6;line-height:1}
+.selected-bar .sb-chip .rm:hover{opacity:1}
+.selected-bar .sb-empty{font-size:12px;color:var(--text-muted);text-align:center;padding:6px 0}
+.selected-bar .gen-hint{font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+
+/* ===== ORDER CARD ===== */
+.order-card{
+  background:var(--surface);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow-sm);margin-bottom:10px;border-left:4px solid var(--purple-600);
+  transition:var(--transition);
+}
+.order-card:hover{box-shadow:var(--shadow)}
+.order-card .oc-id{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.order-card .oc-title{font-size:15px;font-weight:600;margin-bottom:8px}
+.order-card .oc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.order-card .oc-tag{
+  padding:3px 10px;background:var(--purple-100);border-radius:14px;font-size:11px;color:var(--purple-600);
+}
+.order-card .oc-bottom{display:flex;justify-content:space-between;align-items:center}
+.order-card .oc-price{font-size:18px;font-weight:700;color:var(--red)}
+.order-card .oc-actions{display:flex;gap:6px;align-items:center}
+.order-card .oc-status{
+  padding:3px 10px;border-radius:14px;font-size:11px;font-weight:500;
+}
+.oc-status.pending{background:var(--gold-100);color:#8B6914}
+.oc-status.paid{background:var(--green-light);color:var(--green)}
+
+/* ===== BUTTONS ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 22px;border:none;border-radius:var(--radius-xs);font-size:14px;
+  font-weight:600;transition:var(--transition);width:100%;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--purple-700),var(--purple-600));color:#fff;
+  box-shadow:0 4px 14px rgba(61,26,99,.3);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(61,26,99,.4)}
+.btn-primary:disabled{background:var(--border);box-shadow:none;color:var(--text-muted);cursor:not-allowed;transform:none}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-500));color:var(--purple-900);
+  box-shadow:var(--shadow-gold);
+}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(200,164,78,.35)}
+.btn-outline{
+  background:var(--surface);color:var(--purple-600);border:1.5px solid var(--purple-300);
+}
+.btn-outline:hover{background:var(--purple-50)}
+.btn-sm{padding:7px 14px;font-size:12px;width:auto}
+
+/* ===== CTA BOTTOM ===== */
+.cta-bar{
+  margin:12px 16px;padding:18px 20px;background:linear-gradient(135deg,#FFF8E1,#FDE68A);
+  border-radius:var(--radius);border:1px solid var(--gold-300);text-align:center;
+}
+.cta-bar .cta-text{font-size:14px;font-weight:600;color:#7A5D00;margin-bottom:4px}
+.cta-bar .cta-sub{font-size:12px;color:#A68A2E;margin-bottom:12px}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;width:90%;max-width:400px}
+.toast{
+  padding:14px 20px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;
+  box-shadow:var(--shadow-lg);animation:slideDown .35s ease;text-align:center;
+}
+.toast.success{background:var(--green);color:#fff}
+.toast.error{background:var(--red);color:#fff}
+.toast.info{background:var(--purple-600);color:#fff}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== LANDING PAGE (template view) ===== */
+.page{display:none}
+.page.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== STEPPER for escort flow ===== */
+.stepper{display:flex;justify-content:center;gap:8px;padding:20px 16px}
+.stepper .step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted)}
+.stepper .step-num{
+  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;background:var(--border);color:var(--text-muted);transition:var(--transition);
+}
+.stepper .step.active .step-num{background:var(--purple-600);color:#fff}
+.stepper .step.done .step-num{background:var(--green);color:#fff}
+.stepper .step.active{color:var(--purple-600);font-weight:500}
+.stepper .step.done{color:var(--green)}
+.stepper .step-line{width:28px;height:1px;background:var(--border);margin:0 2px}
+
+/* ===== FORM ===== */
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:var(--text-secondary)}
+.form-input{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius-xs);
+  font-size:14px;outline:none;transition:var(--transition);background:var(--surface);
+}
+.form-input:focus{border-color:var(--purple-500);box-shadow:0 0 0 3px var(--purple-100)}
+.form-input::placeholder{color:var(--text-muted)}
+.upload-zone{
+  border:2px dashed var(--border);border-radius:var(--radius-sm);padding:28px 16px;
+  text-align:center;cursor:pointer;transition:var(--transition);background:var(--bg);
+}
+.upload-zone:hover{border-color:var(--purple-400);background:var(--purple-50)}
+.upload-zone.has-file{border-color:var(--green);background:var(--green-light)}
+.upload-zone .upload-icon{font-size:36px;margin-bottom:6px}
+.upload-zone .upload-text{font-size:13px;color:var(--text-secondary)}
+.upload-zone .upload-hint{font-size:11px;color:var(--text-muted);margin-top:2px}
+.uploaded-files{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.file-tag{
+  display:flex;align-items:center;gap:5px;padding:5px 10px;
+  background:var(--purple-100);border-radius:16px;font-size:11px;color:var(--purple-600);
+}
+.file-tag .remove{font-size:15px;cursor:pointer;opacity:.7}
+.file-tag .remove:hover{opacity:1}
+
+/* ===== CARDS MISC ===== */
+.card{background:var(--surface);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-header .icon{
+  width:38px;height:38px;border-radius:var(--radius-xs);display:flex;
+  align-items:center;justify-content:center;font-size:18px;
+}
+.highlight-box{
+  background:var(--gold-50);border-radius:var(--radius-sm);padding:12px 14px;
+  font-size:12px;color:#7A5D00;display:flex;align-items:center;gap:8px;margin-bottom:14px;
+}
+.text-center{text-align:center}
+.mt-8{margin-top:8px}
+.mt-16{margin-top:16px}
+.mb-8{margin-bottom:8px}
+.mb-16{margin-bottom:16px}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.empty-state{text-align:center;padding:40px 16px;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:8px}
+
+/* ===== STATS ===== */
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat-card{background:var(--surface);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);text-align:center}
+.stat-card .s-value{font-size:26px;font-weight:700;color:var(--purple-600)}
+.stat-card .s-label{font-size:11px;color:var(--text-secondary);margin-top:2px}
+
+/* ===== TABLE ===== */
+.simple-table{width:100%;border-collapse:collapse}
+.simple-table th,.simple-table td{padding:10px 12px;font-size:13px;text-align:left;border-bottom:1px solid var(--border)}
+.simple-table th{color:var(--text-secondary);font-weight:500;background:var(--bg)}
+.simple-table tr:hover td{background:var(--purple-50)}
+
+/* ===== TABS (sales boss) ===== */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:14px}
+.tabs .tab{
+  flex:1;padding:10px 0;text-align:center;font-size:14px;font-weight:500;
+  color:var(--text-muted);border:none;background:none;border-bottom:2px solid transparent;
+  margin-bottom:-2px;transition:var(--transition);
+}
+.tabs .tab.active{color:var(--purple-600);border-bottom-color:var(--purple-600)}
+
+/* ===== PATIENT FLOW ===== */
+.option-radio-group{display:flex;flex-direction:column;gap:10px}
+.option-radio{
+  background:var(--surface);border-radius:var(--radius);padding:14px 16px;
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:var(--transition);
+  border:2px solid transparent;display:flex;align-items:center;gap:12px;
+}
+.option-radio:hover{border-color:var(--purple-200)}
+.option-radio.chosen{border-color:var(--gold-400);background:var(--gold-50)}
+.option-radio .radio-indicator{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);
+}
+.option-radio.chosen .radio-indicator{border-color:var(--gold-400)}
+.option-radio.chosen .radio-indicator::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--gold-400)}
+.option-radio .opt-info{flex:1}
+.option-radio .opt-name{font-size:14px;font-weight:600}
+.option-radio .opt-detail{font-size:11px;color:var(--text-secondary)}
+
+.pat-fixed-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--purple-50);border-radius:var(--radius-xs);margin-bottom:8px;
+}
+.pat-fixed-item .pfi-icon{
+  width:34px;height:34px;border-radius:var(--radius-xs);display:flex;
+  align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.pat-fixed-item .pfi-info{flex:1}
+.pat-fixed-item .pfi-name{font-size:14px;font-weight:600}
+.pat-fixed-item .pfi-detail{font-size:11px;color:var(--text-secondary)}
+.pat-fixed-item .pfi-tag{
+  font-size:11px;padding:2px 10px;border-radius:12px;font-weight:500;flex-shrink:0;
+}
+.pat-fixed-item .pfi-tag.fixed{background:var(--purple-100);color:var(--purple-600)}
+
+.payment-summary{
+  background:linear-gradient(135deg,var(--purple-700),var(--purple-800));
+  border-radius:var(--radius);padding:22px;color:#fff;text-align:center;margin-bottom:14px;
+}
+.payment-summary .ps-label{font-size:12px;opacity:.75}
+.payment-summary .ps-amount{font-size:34px;font-weight:700;margin:6px 0;color:var(--gold-400)}
+.payment-summary .ps-detail{font-size:12px;opacity:.75}
+.payment-methods{display:flex;flex-direction:column;gap:8px}
+.payment-method{
+  background:var(--surface);border-radius:var(--radius);padding:14px 16px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;transition:var(--transition);
+  border:2px solid transparent;box-shadow:var(--shadow-sm);
+}
+.payment-method:hover{border-color:var(--purple-200)}
+.payment-method.active{border-color:var(--gold-400);background:var(--gold-50)}
+.payment-method .pm-icon{
+  width:38px;height:38px;border-radius:var(--radius-xs);display:flex;
+  align-items:center;justify-content:center;font-size:20px;
+}
+.pm-wechat{background:var(--green-light);color:var(--green)}
+.pm-alipay{background:var(--blue-light);color:var(--blue)}
+
+.code-input-group{display:flex;gap:8px}
+.code-input-group input{flex:1}
+.code-input-group .btn-send-code{width:110px;flex-shrink:0;white-space:nowrap;font-size:12px}
+.btn-send-code.counting{background:var(--border);color:var(--text-muted);cursor:not-allowed}
+
+/* ===== TUTORIAL GUIDE ===== */
+.tutorial-guide{margin-top:16px;padding:0 2px}
+.tutorial-guide .tg-section{margin-bottom:16px}
+.tutorial-guide .tg-title{
+  font-size:14px;font-weight:700;color:var(--purple-700);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.tutorial-guide .tg-title .tg-num{
+  width:22px;height:22px;border-radius:50%;background:var(--purple-600);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;
+}
+.tutorial-guide .tg-body{font-size:12px;color:var(--text-secondary);line-height:1.8;padding-left:28px}
+.tutorial-guide .tg-code{
+  display:block;margin:8px 0;padding:10px 14px;background:var(--purple-900);color:var(--gold-200);
+  border-radius:var(--radius-xs);font-size:11px;font-family:Consolas,Monaco,monospace;
+  line-height:1.6;overflow-x:auto;white-space:pre-wrap;
+}
+.tutorial-guide .tg-note{
+  padding:10px 14px;background:var(--gold-50);border-radius:var(--radius-xs);
+  font-size:12px;color:#8B6914;margin-top:8px;
+}
+.tutorial-guide .tg-link{
+  color:var(--purple-500);text-decoration:underline;word-break:break-all;
+}
+.template-dl-box{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:var(--purple-50);border:1.5px dashed var(--purple-300);border-radius:var(--radius-sm);
+  margin-bottom:14px;cursor:pointer;transition:var(--transition);
+}
+.template-dl-box:hover{background:var(--purple-100);border-color:var(--purple-500)}
+.template-dl-box .tdl-icon{
+  width:38px;height:38px;border-radius:var(--radius-xs);background:var(--purple-600);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:#fff;
+}
+.template-dl-box .tdl-info{flex:1}
+.template-dl-box .tdl-name{font-size:14px;font-weight:600;color:var(--purple-700)}
+.template-dl-box .tdl-desc{font-size:11px;color:var(--text-muted)}
+.template-dl-box .tdl-arrow{font-size:18px;color:var(--purple-400)}
+</style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+  <!-- ==================== LANDING = 模板展示首页 ==================== -->
+  <div class="page active" id="page-landing">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-badge">🏥 统一展示模板 · 示例数据</div>
+      <div class="hero-team">安康陪诊服务中心</div>
+      <div class="hero-sub">专注三甲名医挂号 · 全程陪诊 · 绿通服务</div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hs-val">6</div><div class="hs-label">名医资源</div></div>
+        <div class="hero-stat"><div class="hs-val">5</div><div class="hs-label">陪诊项目</div></div>
+        <div class="hero-stat"><div class="hs-val">3</div><div class="hs-label">绿通资源</div></div>
+      </div>
+    </div>
+
+    <!-- Top Nav -->
+    <div class="top-nav">
+      <span class="brand">🏥 陪诊通</span>
+      <button class="nav-btn" onclick="navTo('sales-boss')">销售管理</button>
+      <button class="nav-btn" onclick="navTo('patient-landing')">患者入口</button>
+      <button class="nav-btn primary" onclick="navTo('escort-register')">团队入驻</button>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar" id="main-tab-bar">
+      <button class="active" onclick="switchMainTab('doctors',this)">👨‍⚕️ 名医挂号</button>
+      <button onclick="switchMainTab('services',this)">📦 陪诊项目</button>
+      <button onclick="switchMainTab('green',this)">🚀 绿通资源</button>
+    </div>
+
+    <!-- 名医挂号 Tab -->
+    <div id="tab-doctors">
+      <div class="section">
+        <div class="resource-grid" id="doctor-grid"></div>
+      </div>
+    </div>
+
+    <!-- 陪诊项目 Tab -->
+    <div id="tab-services" style="display:none">
+      <div class="section" id="services-list"></div>
+    </div>
+
+    <!-- 绿通资源 Tab -->
+    <div id="tab-green" style="display:none">
+      <div class="section" id="green-list"></div>
+    </div>
+
+    <!-- 已选资源预览 -->
+    <div class="section" id="selected-section">
+      <div class="section-title-custom" style="font-size:14px;font-weight:600;color:var(--purple-600);display:flex;align-items:center;gap:6px;padding:0 16px 8px">
+        <span style="width:4px;height:16px;background:var(--gold-400);border-radius:2px;display:inline-block"></span>
+        已选资源
+      </div>
+      <div class="selected-bar" id="selected-bar">
+        <div class="sb-group" id="sb-group-doc">
+          <div class="sb-group-label"><span class="dot doc"></span>备选医生（多选，同科室）</div>
+          <div class="sb-chips" id="sb-chips-doc"><span style="font-size:11px;color:var(--text-muted)">暂未选择</span></div>
+        </div>
+        <div class="sb-group" id="sb-group-svc">
+          <div class="sb-group-label"><span class="dot svc"></span>陪诊项目（单选）</div>
+          <div class="sb-chips" id="sb-chips-svc"><span style="font-size:11px;color:var(--text-muted)">暂未选择</span></div>
+        </div>
+        <div class="sb-group" id="sb-group-grn">
+          <div class="sb-group-label"><span class="dot grn"></span>绿通资源（单选）</div>
+          <div class="sb-chips" id="sb-chips-grn"><span style="font-size:11px;color:var(--text-muted)">暂未选择</span></div>
+        </div>
+        <div class="gen-hint" id="gen-hint">👆 选择 ≥2位医生 + 1个服务 + 1个绿通 后生成定点订单</div>
+      </div>
+      <div style="padding:0 16px">
+        <button class="btn btn-gold" id="btn-gen-order" disabled onclick="genOrder()">📋 生成定点订单，转发给患者</button>
+      </div>
+    </div>
+
+    <!-- 已生成订单列表 -->
+    <div class="section">
+      <div class="section-title-custom" style="font-size:14px;font-weight:600;color:var(--purple-600);display:flex;align-items:center;gap:6px;padding:0 16px 8px">
+        <span style="width:4px;height:16px;background:var(--purple-500);border-radius:2px;display:inline-block"></span>
+        已生成订单
+      </div>
+      <div id="order-list">
+        <div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">暂未生成订单，选择资源后点击上方按钮生成</div></div>
+      </div>
+    </div>
+
+    <!-- 入驻 CTA -->
+    <div class="cta-bar">
+      <div class="cta-text">✨ 这就是您的团队入驻后的展示效果</div>
+      <div class="cta-sub">上传名医与项目数据，平台自动生成统一展示页</div>
+      <button class="btn btn-gold" onclick="navTo('escort-register')">立即入驻，获取同款展示 →</button>
+    </div>
+  </div>
+
+  <!-- ==================== 陪诊团队入驻 ==================== -->
+  <div class="page" id="page-escort-register">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="navTo('landing')">← 返回</button>
+      <span class="brand">陪诊团队入驻</span>
+    </div>
+    <div class="stepper">
+      <div class="step active" id="estep-1"><span class="step-num">1</span>注册</div><div class="step-line"></div>
+      <div class="step" id="estep-2"><span class="step-num">2</span>导入数据</div><div class="step-line"></div>
+      <div class="step" id="estep-3"><span class="step-num">3</span>传资质</div><div class="step-line"></div>
+      <div class="step" id="estep-4"><span class="step-num">4</span>完成</div>
+    </div>
+
+    <div class="section" id="escort-step1">
+      <div class="card">
+        <div class="card-header"><div class="icon" style="background:var(--purple-100)">📋</div><span style="font-weight:600">团队基本信息</span></div>
+        <div class="form-group"><label>团队名称</label><input class="form-input" id="escort-team-name" placeholder="如：安康陪诊服务团队"></div>
+        <div class="form-group"><label>联系人</label><input class="form-input" id="escort-contact" placeholder="请输入联系人"></div>
+        <div class="form-group"><label>手机号</label><input class="form-input" id="escort-phone" placeholder="请输入手机号" type="tel"></div>
+        <div class="form-group"><label>密码</label><input class="form-input" id="escort-password" placeholder="6-20位" type="password"></div>
+        <div class="form-group"><label>确认密码</label><input class="form-input" id="escort-password2" placeholder="再次输入" type="password"></div>
+        <button class="btn btn-primary" onclick="escortNextStep(2)">下一步 → 导入数据</button>
+      </div>
+    </div>
+
+    <div class="section" id="escort-step2" style="display:none">
+      <div class="highlight-box">💡 上传包含团队医生、陪诊项目、绿通资源的 JSON 文件，系统自动解析生成统一展示</div>
+      <div class="card">
+        <div class="card-header"><div class="icon" style="background:var(--purple-100)">📦</div><span style="font-weight:600">导入 JSON 数据</span></div>
+
+        <div class="template-dl-box" onclick="downloadEscortTemplate()">
+          <div class="tdl-icon">⬇</div>
+          <div class="tdl-info">
+            <div class="tdl-name">📥 下载 JSON 模板文件</div>
+            <div class="tdl-desc">escort_template.json · 按格式填写团队数据后上传</div>
+          </div>
+          <div class="tdl-arrow">↓</div>
+        </div>
+
+        <div class="upload-zone" id="json-zone" onclick="document.getElementById('json-inp').click()">
+          <div class="upload-icon">📄</div><div class="upload-text">点击上传 JSON 文件</div><div class="upload-hint">按模板格式填写完成后，拖拽或点击上传</div>
+          <input type="file" id="json-inp" accept=".json" style="display:none" onchange="handleJsonUpload(event)">
+        </div>
+        <div class="uploaded-files" id="json-files"></div>
+        <div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:var(--radius-xs);font-size:11px;font-family:monospace;max-height:160px;overflow:auto;white-space:pre-wrap;display:none" id="json-preview"></div>
+        <div class="flex-between mt-16">
+          <button class="btn btn-outline btn-sm" onclick="escortNextStep(1)">← 上一步</button>
+          <button class="btn btn-primary btn-sm" onclick="escortNextStep(3)">下一步 → 传资质</button>
+        </div>
+      </div>
+
+      <div class="tutorial-guide">
+        <div class="tg-section">
+          <div class="tg-title"><span class="tg-num">1</span>功能介绍</div>
+          <div class="tg-body">
+            只需将包含团队名医、陪诊项目、绿通资源的 JSON 数据文件上传，平台便会自动解析并生成统一的标准化展示页面。您的团队名医、服务项目和绿通资源将按统一模板在首页展示，供销售挑选并生成定点订单。
+          </div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-title"><span class="tg-num">2</span>操作方法</div>
+          <div class="tg-body">
+            ① 点击上方"下载 JSON 模板文件"获取模板<br>
+            ② 按模板格式填写团队的名医（doctors）、陪诊项目（services）、绿通资源（green）<br>
+            ③ 将填写好的 JSON 文件拖拽或点击上传到本页面<br>
+            ④ 系统自动解析并展示数据预览，确认后进入下一步上传资质
+          </div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-title"><span class="tg-num">3</span>适用人群</div>
+          <div class="tg-body">
+            陪诊团队管理者、有一定电脑操作能力的用户。无需编程知识，只需会用文本编辑器（如记事本）按模板格式编辑 JSON 文件即可。
+          </div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-title"><span class="tg-num">4</span>JSON 模板格式说明</div>
+          <div class="tg-body">
+            模板文件包含三个部分：team（团队名）、doctors（名医列表）、services（陪诊项目）、green（绿通资源）。
+            <code class="tg-code">{
+  "team": "安康陪诊服务中心",
+  "doctors": [
+    {
+      "name": "张明远",
+      "title": "主任医师",
+      "dept": "心内科",
+      "hosp": "市第一人民医院",
+      "grade": "三甲",
+      "tag": "30年经验",
+      "avatar": "👨‍⚕️"
+    }
+  ],
+  "services": [
+    {
+      "name": "全程陪诊服务",
+      "desc": "专人陪同挂号缴费取药检查引导",
+      "price": 299,
+      "dur": "约3小时"
+    }
+  ],
+  "green": [
+    {
+      "name": "心内科专家绿通",
+      "desc": "三甲心内科主任优先安排",
+      "price": 599,
+      "hosp": "市第一人民医院",
+      "tag": "48小时"
+    }
+  ]
+}</code>
+            <div class="tg-note">
+              💡 <strong>字段说明：</strong>doctors 数组中 name/标题/title/科室/dept/医院/hosp/等级/grade 为必填；services 数组中 name/price 为必填；green 数组中 name/price/hosp 为必填。请确保数据完整。
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-section">
+          <div class="tg-title"><span class="tg-num">5</span>从 Deepseek 辅助生成 JSON</div>
+          <div class="tg-body">
+            如果你更习惯用 AI 助手帮忙整理数据，可以借助 Deepseek 快速生成：
+            <br><br>
+            <strong>步骤一：</strong>在浏览器中访问 <a class="tg-link" href="https://chat.deepseek.com/" target="_blank">https://chat.deepseek.com/</a>
+            <br><br>
+            <strong>步骤二：</strong>将您的团队名医名单、服务项目表、绿通资源（Word 文档、Excel 截图或直接文字均可）上传给 Deepseek。
+            <br><br>
+            <strong>步骤三：</strong>复制粘贴下面这段话到 Deepseek 对话框中：
+            <code class="tg-code">请将我提供的团队资料，按以下 JSON 格式要求生成数据。包含 team（团队名称）、doctors（名医列表，每人含 name/title/dept/hosp/grade/tag/avatar 字段）、services（陪诊项目，每项含 name/desc/price/dur 字段）、green（绿通资源，每项含 name/desc/price/hosp/tag 字段）。格式如下：
+
+{
+  "team": "团队名称",
+  "doctors": [
+    {"name":"姓名","title":"职称","dept":"科室","hosp":"医院","grade":"三甲","tag":"标签","avatar":"👨‍⚕️"}
+  ],
+  "services": [
+    {"name":"服务名","desc":"描述","price":299,"dur":"时长"}
+  ],
+  "green": [
+    {"name":"绿通名","desc":"描述","price":599,"hosp":"医院","tag":"时效"}
+  ]
+}
+
+直接输出纯 JSON 对象，不要包含任何 markdown 标记或解释文字。</code>
+            <strong>步骤四：</strong>Deepseek 会自动识别您的团队资料，生成标准 JSON，您只需全选复制。
+            <br><br>
+            <strong>步骤五：</strong>将复制好的 JSON 内容粘贴到文本编辑器，保存为 <code>.json</code> 文件，回到本页面上传即可。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="escort-step3" style="display:none">
+      <div class="highlight-box">📎 上传团队资质文件，审核通过后自动生成统一展示页</div>
+      <div class="card">
+        <div class="form-group"><label>营业执照</label>
+          <div class="upload-zone" id="lic-zone" onclick="document.getElementById('lic-inp').click()">
+            <div class="upload-icon">📷</div><div class="upload-text">点击上传</div><div class="upload-hint">JPG/PNG/PDF</div>
+            <input type="file" id="lic-inp" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleFileUp(event,'lic')">
+          </div>
+          <div class="uploaded-files" id="lic-files"></div>
+        </div>
+        <div class="form-group"><label>执业许可证</label>
+          <div class="upload-zone" id="med-zone" onclick="document.getElementById('med-inp').click()">
+            <div class="upload-icon">🏥</div><div class="upload-text">点击上传</div><div class="upload-hint">JPG/PNG/PDF</div>
+            <input type="file" id="med-inp" accept=".jpg,.jpeg,.png,.pdf" style="display:none" onchange="handleFileUp(event,'med')">
+          </div>
+          <div class="uploaded-files" id="med-files"></div>
+        </div>
+        <div class="form-group"><label>其他资质（选填）</label>
+          <div class="upload-zone" id="oth-zone" onclick="document.getElementById('oth-inp').click()">
+            <div class="upload-icon">📁</div><div class="upload-text">点击上传</div><div class="upload-hint">支持多文件</div>
+            <input type="file" id="oth-inp" accept=".jpg,.jpeg,.png,.pdf" multiple style="display:none" onchange="handleFileUp(event,'oth')">
+          </div>
+          <div class="uploaded-files" id="oth-files"></div>
+        </div>
+        <div class="flex-between mt-16">
+          <button class="btn btn-outline btn-sm" onclick="escortNextStep(2)">← 上一步</button>
+          <button class="btn btn-gold btn-sm" onclick="escortSubmit()">✓ 提交审核</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="escort-step4" style="display:none">
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-size:52px;margin-bottom:10px">🎉</div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:4px">入驻申请已提交！</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">预计1-2个工作日审核完成</div>
+        <button class="btn btn-primary" onclick="navTo('landing')">返回首页查看效果 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 销售管理 ==================== -->
+  <div class="page" id="page-sales-boss">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="navTo('landing')">← 返回</button>
+      <span class="brand">销售团队管理</span>
+    </div>
+    <div class="section">
+      <div class="stats-row">
+        <div class="stat-card"><div class="s-value" id="sb-cnt">0</div><div class="s-label">销售人数</div></div>
+        <div class="stat-card"><div class="s-value" id="sb-ocnt">0</div><div class="s-label">总订单</div></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchSB('list',this)">销售列表</button>
+        <button class="tab" onclick="switchSB('single',this)">单个注册</button>
+        <button class="tab" onclick="switchSB('batch',this)">批量注册</button>
+      </div>
+      <div id="sbtab-list">
+        <div style="overflow-x:auto"><table class="simple-table"><thead><tr><th>姓名</th><th>手机</th><th>订单</th><th>状态</th><th>操作</th></tr></thead><tbody id="sales-tbody"><tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">暂无，请注册</td></tr></tbody></table></div>
+      </div>
+      <div id="sbtab-single" style="display:none">
+        <div class="card">
+          <div class="card-header"><div class="icon" style="background:var(--purple-100)">👤</div><span style="font-weight:600">单个注册</span></div>
+          <div class="form-group"><label>姓名</label><input class="form-input" id="s-name" placeholder="姓名"></div>
+          <div class="form-group"><label>手机号</label><input class="form-input" id="s-phone" placeholder="手机号" type="tel"></div>
+          <div class="form-group"><label>初始密码</label><input class="form-input" id="s-pwd" placeholder="密码" type="password"></div>
+          <button class="btn btn-primary" onclick="addSingleSales()">创建账号</button>
+        </div>
+      </div>
+      <div id="sbtab-batch" style="display:none">
+        <div class="card">
+          <div class="card-header"><div class="icon" style="background:var(--purple-100)">📋</div><span style="font-weight:600">批量注册销售人员</span></div>
+
+          <div class="template-dl-box" onclick="downloadBatchTemplate()">
+            <div class="tdl-icon">⬇</div>
+            <div class="tdl-info">
+              <div class="tdl-name">📥 下载 JSON 模板文件</div>
+              <div class="tdl-desc">sales_template.json · 按格式填写后上传即可</div>
+            </div>
+            <div class="tdl-arrow">↓</div>
+          </div>
+
+          <div class="upload-zone" id="batch-zone" onclick="document.getElementById('batch-inp').click()">
+            <div class="upload-icon">📄</div><div class="upload-text">点击上传 JSON 列表</div><div class="upload-hint">按模板格式填写完成后，拖拽或点击上传</div>
+            <input type="file" id="batch-inp" accept=".json" style="display:none" onchange="handleBatchUp(event)">
+          </div>
+          <div style="font-size:12px;margin-top:6px;text-align:center" id="batch-info"></div>
+          <button class="btn btn-primary mt-8" id="batch-btn" style="display:none" onclick="confirmBatch()">确认批量创建</button>
+        </div>
+
+        <div class="tutorial-guide">
+          <div class="tg-section">
+            <div class="tg-title"><span class="tg-num">1</span>功能介绍</div>
+            <div class="tg-body">
+              想快速批量创建销售人员账号？只需按模板格式准备好包含姓名、手机号、初始密码的 JSON 数据，上传后即可一次性批量创建所有销售账号，无需逐个手动输入。
+            </div>
+          </div>
+
+          <div class="tg-section">
+            <div class="tg-title"><span class="tg-num">2</span>操作方法</div>
+            <div class="tg-body">
+              ① 点击上方"下载 JSON 模板文件"获取模板<br>
+              ② 按模板格式填写每位销售的姓名、手机号、初始密码<br>
+              ③ 将填写好的 JSON 文件拖拽或点击上传到本页面<br>
+              ④ 系统自动识别并显示人数，确认无误后点击"确认批量创建"
+            </div>
+          </div>
+
+          <div class="tg-section">
+            <div class="tg-title"><span class="tg-num">3</span>适用人群</div>
+            <div class="tg-body">
+              销售团队管理者、有基本电脑操作能力的用户。无需编程知识，只需会用文本编辑器（如记事本）编辑 JSON 文件即可。
+            </div>
+          </div>
+
+          <div class="tg-section">
+            <div class="tg-title"><span class="tg-num">4</span>JSON 模板格式说明</div>
+            <div class="tg-body">
+              模板文件内容为一段 JSON 数组，每个销售人员是一个对象，包含三个字段：
+              <code class="tg-code">[
+  {
+    "name": "张三",
+    "phone": "13800001111",
+    "password": "123456"
+  },
+  {
+    "name": "李四",
+    "phone": "13900002222",
+    "password": "123456"
+  }
+]</code>
+              <div class="tg-note">
+                💡 <strong>温馨提示：</strong>name 为销售姓名，phone 为登录手机号（11位），password 为初始登录密码（建议6位以上）。请确保手机号无重复。
+              </div>
+            </div>
+          </div>
+
+          <div class="tg-section">
+            <div class="tg-title"><span class="tg-num">5</span>从 Deepseek 辅助生成 JSON</div>
+            <div class="tg-body">
+              如果你更习惯用 AI 助手帮忙整理数据，可以借助 Deepseek 快速生成：
+              <br><br>
+              <strong>步骤一：</strong>在浏览器中访问 <a class="tg-link" href="https://chat.deepseek.com/" target="_blank">https://chat.deepseek.com/</a>
+              <br><br>
+              <strong>步骤二：</strong>将您的销售人员名单（Word 文档、Excel 截图或直接文字均可）上传给 Deepseek。
+              <br><br>
+              <strong>步骤三：</strong>复制粘贴下面这段话到 Deepseek 对话框中：
+              <code class="tg-code">请将我提供的销售人员名单，按以下 JSON 格式要求生成一组数据。每条数据只需包含 name（姓名）、phone（手机号）、password（初始密码，默认123456）三个字段。格式如下：
+
+[
+  {
+    "name": "张三",
+    "phone": "13800001111",
+    "password": "123456"
+  }
+]
+
+直接输出纯 JSON 数组，不要包含任何 markdown 标记或解释文字。</code>
+              <strong>步骤四：</strong>Deepseek 会自动识别您名单中的销售人员信息，生成标准 JSON 数组，您只需全选复制。
+              <br><br>
+              <strong>步骤五：</strong>将复制好的 JSON 内容粘贴到文本编辑器，保存为 <code>.json</code> 文件，回到本页面上传即可。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 患者入口 ==================== -->
+  <div class="page" id="page-patient-landing">
+    <div class="top-nav">
+      <button class="nav-btn" onclick="navTo('landing')">← 返回</button>
+      <span class="brand">患者入口</span>
+    </div>
+    <div class="section" id="pat-entry">
+      <div class="card" style="text-align:center;padding:24px 16px">
+        <div style="font-size:44px;margin-bottom:10px">🫂</div>
+        <div style="font-size:16px;font-weight:600;margin-bottom:4px">请输入订单号</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:16px">或点击销售分享的链接自动填入</div>
+        <div class="form-group"><input class="form-input" id="pat-code" placeholder="输入或粘贴订单编号"></div>
+        <button class="btn btn-primary" onclick="patOpenOrder()">查看订单</button>
+      </div>
+    </div>
+    <div class="section" id="pat-order" style="display:none">
+      <div class="card">
+        <div style="font-weight:600;margin-bottom:2px" id="pat-o-title">--</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px" id="pat-o-id">--</div>
+        <div id="pat-fixed" style="margin-bottom:14px"></div>
+        <div style="font-size:13px;font-weight:600;color:var(--purple-600);margin-bottom:8px">请选择一位医生：</div>
+        <div class="option-radio-group" id="pat-opts"></div>
+      </div>
+      <button class="btn btn-gold mt-8" id="pat-btn" disabled onclick="patConfirm()">确认选择 → 授权支付</button>
+    </div>
+    <div class="section" id="pat-auth" style="display:none">
+      <div class="card" style="text-align:center;padding:24px 16px">
+        <div style="font-size:44px;margin-bottom:8px">📱</div>
+        <div style="font-size:16px;font-weight:600;margin-bottom:2px">手机号授权</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:16px">授权后可完成支付</div>
+        <div class="form-group" style="text-align:left"><label>手机号</label><input class="form-input" id="pat-phone" placeholder="请输入手机号" type="tel"></div>
+        <div class="form-group" style="text-align:left"><label>验证码</label>
+          <div class="code-input-group"><input class="form-input" id="pat-sms" placeholder="验证码"><button class="btn btn-outline btn-send-code" id="sms-btn" onclick="patSendSMS()">获取验证码</button></div>
+        </div>
+        <button class="btn btn-primary" id="auth-btn" onclick="patAuthPay()">授权并支付</button>
+      </div>
+    </div>
+    <div class="section" id="pat-pay" style="display:none">
+      <div class="payment-summary">
+        <div class="ps-label">支付金额</div><div class="ps-amount" id="pay-amt">¥0</div><div class="ps-detail" id="pay-det">--</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:600;margin-bottom:12px">支付方式</div>
+        <div class="payment-methods">
+          <div class="payment-method active" id="pm-wx" onclick="selPay('wx')"><div class="pm-icon pm-wechat">💚</div><span style="flex:1;font-weight:500">微信支付</span></div>
+          <div class="payment-method" id="pm-ali" onclick="selPay('ali')"><div class="pm-icon pm-alipay">💙</div><span style="flex:1;font-weight:500">支付宝</span></div>
+        </div>
+      </div>
+      <button class="btn btn-gold mt-8" onclick="patPay()">💳 确认支付</button>
+    </div>
+    <div class="section" id="pat-done" style="display:none">
+      <div class="card" style="text-align:center;padding:28px 16px">
+        <div style="font-size:56px;margin-bottom:10px">✅</div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:4px">支付成功！</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px" id="done-oid">--</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px">陪诊团队将尽快与您联系</div>
+        <button class="btn btn-primary" onclick="navTo('landing')">返回首页</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ===== STATE =====
+const exDoctors = [
+  {id:'d1',name:'张明远',title:'主任医师',dept:'心内科',hosp:'市第一人民医院',grade:'三甲',tag:'30年经验',avatar:'👨‍⚕️'},
+  {id:'d2',name:'李芳华',title:'副主任医师',dept:'心内科',hosp:'省人民医院',grade:'三甲',tag:'18年经验',avatar:'👩‍⚕️'},
+  {id:'d3',name:'王志强',title:'主任医师',dept:'神经内科',hosp:'市中心医院',grade:'三甲',tag:'学科带头人',avatar:'👨‍⚕️'},
+  {id:'d4',name:'陈雅琴',title:'主任医师',dept:'肿瘤科',hosp:'省肿瘤医院',grade:'三甲',tag:'博导',avatar:'👩‍⚕️'},
+  {id:'d5',name:'刘建国',title:'副主任医师',dept:'骨科',hosp:'市第一人民医院',grade:'三甲',tag:'15年经验',avatar:'👨‍⚕️'},
+  {id:'d6',name:'周晓燕',title:'主任医师',dept:'消化内科',hosp:'省人民医院',grade:'三甲',tag:'国务院津贴',avatar:'👩‍⚕️'},
+];
+const exServices = [
+  {id:'s1',name:'全程陪诊服务',desc:'专人陪同挂号缴费取药检查引导',price:299,dur:'约3小时'},
+  {id:'s2',name:'专家号预约',desc:'精准匹配三甲专家号源绿色通道',price:199,dur:'1个工作日'},
+  {id:'s3',name:'代问诊服务',desc:'专业代问诊整理病历反馈医嘱',price:159,dur:'约1.5小时'},
+  {id:'s4',name:'住院陪护',desc:'住院全程陪伴生活照料病情沟通',price:399,dur:'按天计费'},
+  {id:'s5',name:'接送+陪诊套餐',desc:'专车上门接送+全程陪诊一站式',price:499,dur:'约4小时'},
+];
+const exGreen = [
+  {id:'g1',name:'心内科专家绿通',desc:'三甲心内科主任优先安排',price:599,hosp:'市第一人民医院',tag:'48小时'},{id:'g2',name:'肿瘤科绿通',desc:'省肿瘤医院绿色通道',price:699,hosp:'省肿瘤医院',tag:'24小时'},
+  {id:'g3',name:'神经内科绿通',desc:'市中心医院神内专家优先',price:549,hosp:'市中心医院',tag:'72小时'},
+];
+
+let state = {
+  mainTab:'doctors',
+  platformDoctors:[...exDoctors],
+  platformServices:[...exServices],
+  platformGreen:[...exGreen],
+  selectedDoctors:[],
+  selectedServices:[],
+  selectedGreen:[],
+  orders:[],
+  escort:{step:1,teamName:'',contact:'',phone:'',password:'',jsonData:null,files:{lic:null,med:null,oth:[]}},
+  sb:{people:[],batch:[]},
+  pat:{order:null,optIdx:null,phone:'',smsOn:false,smsT:null,payMethod:'wx'},
+};
+
+// ===== DEMO DATA =====
+function demoResData(){return {
+  "team":"安康陪诊服务中心",
+  "doctors":[
+    {"name":"张明远","title":"主任医师","dept":"心内科","hosp":"市第一人民医院","grade":"三甲","tag":"30年经验","avatar":"👨‍⚕️"},
+    {"name":"李芳华","title":"副主任医师","dept":"心内科","hosp":"省人民医院","grade":"三甲","tag":"18年经验","avatar":"👩‍⚕️"},
+    {"name":"王志强","title":"主任医师","dept":"神经内科","hosp":"市中心医院","grade":"三甲","tag":"学科带头人","avatar":"👨‍⚕️"},
+    {"name":"陈雅琴","title":"主任医师","dept":"肿瘤科","hosp":"省肿瘤医院","grade":"三甲","tag":"博导","avatar":"👩‍⚕️"},
+    {"name":"刘建国","title":"副主任医师","dept":"骨科","hosp":"市第一人民医院","grade":"三甲","tag":"15年经验","avatar":"👨‍⚕️"},
+    {"name":"周晓燕","title":"主任医师","dept":"消化内科","hosp":"省人民医院","grade":"三甲","tag":"国务院津贴","avatar":"👩‍⚕️"}
+  ],
+  "services":[
+    {"name":"全程陪诊服务","desc":"专人陪同挂号缴费取药检查引导","price":299,"dur":"约3小时"},
+    {"name":"专家号预约","desc":"精准匹配三甲专家号源绿色通道","price":199,"dur":"1个工作日"},
+    {"name":"代问诊服务","desc":"专业代问诊整理病历反馈医嘱","price":159,"dur":"约1.5小时"},
+    {"name":"住院陪护","desc":"住院全程陪伴生活照料病情沟通","price":399,"dur":"按天计费"},
+    {"name":"接送+陪诊套餐","desc":"专车上门接送+全程陪诊一站式","price":499,"dur":"约4小时"}
+  ],
+  "green":[{"name":"心内科专家绿通","desc":"三甲心内科主任优先安排","price":599,"hosp":"市第一人民医院","tag":"48小时"},{"name":"肿瘤科绿通","desc":"省肿瘤医院绿色通道","price":699,"hosp":"省肿瘤医院","tag":"24小时"},{"name":"神经内科绿通","desc":"市中心医院神内专家优先","price":549,"hosp":"市中心医院","tag":"72小时"}]
+}}
+
+// ===== NAV =====
+function navTo(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  var t=document.getElementById('page-'+p);if(t)t.classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='sales-boss')refreshSB();
+  if(p==='landing'){renderDoctors();renderServices();renderGreen();refreshBar();renderOrders();}
+  if(p==='patient-landing')resetPat();
+}
+
+// ===== TOAST =====
+function toast(m,ty){ty=ty||'info';var c=document.getElementById('toast-container');var e=document.createElement('div');e.className='toast '+ty;e.textContent=m;c.appendChild(e);setTimeout(function(){e.style.opacity='0';e.style.transition='opacity .3s';setTimeout(function(){e.remove()},300)},2500);}
+
+// ===== MAIN TAB =====
+function switchMainTab(t,btn){
+  state.mainTab=t;
+  document.querySelectorAll('#main-tab-bar button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-doctors').style.display=t==='doctors'?'':'none';
+  document.getElementById('tab-services').style.display=t==='services'?'':'none';
+  document.getElementById('tab-green').style.display=t==='green'?'':'none';
+}
+
+// ===== RENDER DOCTORS =====
+function renderDoctors(){
+  var g=document.getElementById('doctor-grid');
+  var docs=state.platformDoctors;
+  g.innerHTML=docs.map(d=>{
+    var sel=state.selectedDoctors.find(s=>s.id===d.id);
+    var bg=sel?'#FCF7E6':(d.id==='d1'?'#EDE5F8':d.id==='d2'?'#E4EDFD':d.id==='d3'?'#F8ECC0':d.id==='d4'?'#DCF5E8':d.id==='d5'?'#FDE8E8':'#EDE5F8');
+    var cl=d.id==='d1'?'#603296':d.id==='d2'?'#3D7FE8':d.id==='d3'?'#8B6914':d.id==='d4'?'#22A06B':d.id==='d5'?'#E84040':'#603296';
+    return '<div class="res-card'+(sel?' selected':'')+'" onclick="toggleDoc(\''+d.id+'\')">'+
+      '<div class="chk">✓</div>'+
+      '<div class="rc-avatar" style="background:'+bg+';color:'+cl+'">'+d.name.charAt(0)+'</div>'+
+      '<div class="rc-name">'+d.name+'</div>'+
+      '<div class="rc-meta">'+d.title+'</div>'+
+      '<div class="rc-meta">'+d.dept+' · '+d.hosp+'</div>'+
+      '<div class="rc-tags"><span class="tag tag-purple">'+d.grade+'</span><span class="tag tag-gold">'+d.tag+'</span></div>'+
+    '</div>';
+  }).join('');
+}
+
+// ===== RENDER SERVICES =====
+function renderServices(){
+  var l=document.getElementById('services-list');
+  l.innerHTML=state.platformServices.map(s=>{
+    var sel=state.selectedServices.find(x=>x.id===s.id);
+    return '<div class="svc-card'+(sel?' selected':'')+'" onclick="toggleSvc(\''+s.id+'\')">'+
+      '<div class="svc-info"><div class="svc-name">'+s.name+'</div><div class="svc-desc">'+s.desc+' · ⏱ '+s.dur+'</div></div>'+
+      '<div class="svc-price">¥'+s.price+'</div><div class="svc-select"></div>'+
+    '</div>';
+  }).join('');
+}
+
+// ===== RENDER GREEN =====
+function renderGreen(){
+  var l=document.getElementById('green-list');
+  l.innerHTML=state.platformGreen.map(g=>{
+    return '<div class="green-card">'+
+      '<div class="gc-header"><div class="gc-icon">🚀</div><div><div class="gc-name">'+g.name+'</div><div class="gc-meta">'+g.hosp+'</div></div><span class="gc-tag">⏱ '+g.tag+'</span></div>'+
+      '<div style="font-size:12px;color:var(--text-secondary)">'+g.desc+'</div>'+
+      '<div class="gc-bottom"><div class="gc-price">¥'+g.price+'</div><button class="btn btn-outline btn-sm" onclick="quickGenGreen(\''+g.id+'\')">快速生成订单</button></div>'+
+    '</div>';
+  }).join('');
+}
+
+// ===== TOGGLE DOCTOR =====
+function toggleDoc(id){
+  var d=state.platformDoctors.find(x=>x.id===id);if(!d)return;
+  if(state.selectedDoctors.length>0&&state.selectedDoctors[0].dept!==d.dept){toast('只能选择同一科室的医生','error');return;}
+  var idx=state.selectedDoctors.findIndex(x=>x.id===id);
+  if(idx>=0)state.selectedDoctors.splice(idx,1);else state.selectedDoctors.push(d);
+  renderDoctors();refreshBar();
+}
+
+// ===== TOGGLE SERVICE (single select) =====
+function toggleSvc(id){
+  var s=state.platformServices.find(x=>x.id===id);if(!s)return;
+  if(state.selectedServices.length>0&&state.selectedServices[0].id===id){state.selectedServices=[];}
+  else{state.selectedServices=[s];}
+  renderServices();refreshBar();
+}
+
+// ===== TOGGLE GREEN (single select) =====
+function toggleGreen(id){
+  var g=state.platformGreen.find(x=>x.id===id);if(!g)return;
+  if(state.selectedGreen.length>0&&state.selectedGreen[0].id===id){state.selectedGreen=[];}
+  else{state.selectedGreen=[g];}
+  renderGreen();refreshBar();
+}
+
+// ===== RENDER GREEN (click to select instead of quick gen) =====
+function renderGreen(){
+  var l=document.getElementById('green-list');
+  l.innerHTML=state.platformGreen.map(g=>{
+    var sel=state.selectedGreen.find(x=>x.id===g.id);
+    return '<div class="green-card'+(sel?' selected':'')+'" onclick="toggleGreen(\''+g.id+'\')" style="'+(sel?'border-color:var(--gold-400);background:var(--gold-50);':'')+'">'+
+      '<div class="gc-header"><div class="gc-icon">🚀</div><div><div class="gc-name">'+g.name+'</div><div class="gc-meta">'+g.hosp+'</div></div><span class="gc-tag">⏱ '+g.tag+'</span></div>'+
+      '<div style="font-size:12px;color:var(--text-secondary)">'+g.desc+'</div>'+
+      '<div class="gc-bottom"><div class="gc-price">¥'+g.price+'</div>'+(sel?'<span style="font-size:20px;color:var(--gold-400);font-weight:700">✓ 已选</span>':'<span style="font-size:12px;color:var(--text-muted)">点击选择</span>')+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+// ===== REFRESH BAR =====
+function refreshBar(){
+  var canGen=true,hint='';
+  // doctors
+  var cd=document.getElementById('sb-chips-doc');
+  if(state.selectedDoctors.length===0){cd.innerHTML='<span style="font-size:11px;color:var(--text-muted)">暂未选择</span>';canGen=false;hint+='≥2位医生 ';}
+  else{cd.innerHTML=state.selectedDoctors.map(function(d){return '<span class="sb-chip">'+d.name+' <span class="rm" onclick="event.stopPropagation();removeSelDoc(\''+d.id+'\')">×</span></span>';}).join('');}
+  if(state.selectedDoctors.length<2)canGen=false;
+  // service
+  var cs=document.getElementById('sb-chips-svc');
+  if(state.selectedServices.length===0){cs.innerHTML='<span style="font-size:11px;color:var(--text-muted)">暂未选择</span>';canGen=false;hint+='+ 1个服务 ';}
+  else{cs.innerHTML=state.selectedServices.map(function(s){return '<span class="sb-chip">'+s.name+' <span class="rm" onclick="event.stopPropagation();state.selectedServices=[];renderServices();refreshBar();">×</span></span>';}).join('');}
+  // green
+  var cg=document.getElementById('sb-chips-grn');
+  if(state.selectedGreen.length===0){cg.innerHTML='<span style="font-size:11px;color:var(--text-muted)">暂未选择</span>';canGen=false;hint+='+ 1个绿通';}
+  else{cg.innerHTML=state.selectedGreen.map(function(g){return '<span class="sb-chip">'+g.name+' <span class="rm" onclick="event.stopPropagation();state.selectedGreen=[];renderGreen();refreshBar();">×</span></span>';}).join('');}
+  // hint
+  var gh=document.getElementById('gen-hint');
+  if(canGen)gh.textContent='✅ 已就绪，点击下方按钮生成定点订单';
+  else gh.textContent='👆 选择 ≥2位医生 + 1个陪诊项目 + 1个绿通 后生成定点订单';
+  document.getElementById('btn-gen-order').disabled=!canGen;
+}
+
+function removeSelDoc(id){
+  state.selectedDoctors=state.selectedDoctors.filter(function(x){return x.id!==id;});
+  renderDoctors();refreshBar();
+}
+
+// ===== GEN ORDER =====
+function genOrder(){
+  if(state.selectedDoctors.length<2||state.selectedServices.length===0||state.selectedGreen.length===0){toast('请选择 ≥2位医生 + 1个服务 + 1个绿通','error');return;}
+  var dep=state.selectedDoctors[0].dept;
+  var svc=state.selectedServices[0],grn=state.selectedGreen[0];
+  var title=dep+' · 定点陪诊';
+  var totalPrice=svc.price+grn.price;
+  var oid='ORD'+Date.now().toString(36).toUpperCase();
+  state.orders.unshift({
+    id:oid,title:title,dept:dep,
+    doctors:state.selectedDoctors.map(function(x){return{id:x.id,name:x.name,title:x.title,dept:x.dept,hosp:x.hosp,grade:x.grade,tag:x.tag,avatar:x.avatar};}),
+    service:{id:svc.id,name:svc.name,desc:svc.desc,price:svc.price,dur:svc.dur},
+    green:{id:grn.id,name:grn.name,desc:grn.desc,price:grn.price,hosp:grn.hosp,tag:grn.tag},
+    price:totalPrice,status:'待选',ts:new Date().toLocaleString()
+  });
+  state.selectedDoctors=[];state.selectedServices=[];state.selectedGreen=[];
+  toast('定点订单 '+oid+' 已生成！可转发给患者','success');
+  renderDoctors();renderServices();renderGreen();refreshBar();renderOrders();
+}
+
+// ===== RENDER ORDERS =====
+function renderOrders(){
+  var l=document.getElementById('order-list');
+  if(state.orders.length===0){l.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">暂未生成定点订单</div></div>';return;}
+  l.innerHTML=state.orders.map(function(o){
+    var docTags=o.doctors.map(function(d){return '<span class="oc-tag">'+d.name+'</span>';}).join('');
+    return '<div class="order-card">'+
+      '<div class="oc-id">订单编号：'+o.id+'</div><div class="oc-title">🎯 '+o.title+'</div>'+
+      '<div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px">📦 '+o.service.name+' · ⏱ '+o.service.dur+'</div>'+
+      '<div style="font-size:12px;color:var(--green);margin-bottom:6px">🚀 '+o.green.name+' · '+(o.green.hosp||'')+' · ⏱ '+o.green.tag+'</div>'+
+      '<div class="oc-tags">'+docTags+'</div>'+
+      '<div class="oc-bottom"><div class="oc-price">¥'+o.price+'</div>'+
+        '<div class="oc-actions"><span class="oc-status '+(o.status==='已支付'?'paid':'pending')+'">'+o.status+'</span>'+
+        '<button class="btn btn-outline btn-sm" onclick="shareOrder(\''+o.id+'\')">转发患者</button></div>'+
+      '</div></div>';
+  }).join('');
+}
+
+function shareOrder(oid){
+  var o=state.orders.find(x=>x.id===oid);if(!o)return;
+  var link='[陪诊订单#'+oid+'] 请在平台患者入口输入订单号：'+oid;
+  if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){toast('已复制，可发送给患者','success')});}
+  else{prompt('复制以下内容发给患者',link);}
+  var inp=document.getElementById('pat-code');if(inp)inp.value=oid;
+}
+
+// ===== ESCORT =====
+function escortNextStep(s){
+  if(state.escort.step===1&&s>1){
+    var n=document.getElementById('escort-team-name').value.trim(),c=document.getElementById('escort-contact').value.trim(),p=document.getElementById('escort-phone').value.trim(),w=document.getElementById('escort-password').value,w2=document.getElementById('escort-password2').value;
+    if(!n||!c||!p){toast('请填写完整','error');return;}
+    if(w.length<6){toast('密码至少6位','error');return;}
+    if(w!==w2){toast('两次密码不一致','error');return;}
+    state.escort.teamName=n;state.escort.contact=c;state.escort.phone=p;state.escort.password=w;
+  }
+  state.escort.step=s;
+  for(var i=1;i<=4;i++){var el=document.getElementById('escort-step'+i);if(el)el.style.display='none';}
+  var cur=document.getElementById('escort-step'+s);if(cur)cur.style.display='';
+  for(var i=1;i<=4;i++){var el=document.getElementById('estep-'+i);if(!el)continue;el.classList.remove('active','done');if(i<s)el.classList.add('done');if(i===s)el.classList.add('active');}
+  window.scrollTo(0,0);
+}
+function handleJsonUpload(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(ev){
+    try{var d=JSON.parse(ev.target.result);state.escort.jsonData=d;
+      document.getElementById('json-zone').classList.add('has-file');
+      document.getElementById('json-files').innerHTML='<div class="file-tag">'+f.name+' <span class="remove" onclick="rmJson()">×</span></div>';
+      document.getElementById('json-preview').style.display='block';document.getElementById('json-preview').textContent=JSON.stringify(d,null,2);
+      state.platformDoctors=(d.doctors||[]).map(function(x,i){return{...x,id:'d'+i}});
+      state.platformServices=(d.services||[]).map(function(x,i){return{...x,id:'sv'+i}});
+      state.platformGreen=(d.green||[]).map(function(x,i){return{...x,id:'gr'+i}});
+      toast('导入成功：'+state.platformDoctors.length+'医生, '+state.platformServices.length+'项目, '+(state.platformGreen||[]).length+'绿通','success');
+    }catch(err){toast('JSON解析失败','error');}
+  };r.readAsText(f);
+}
+function rmJson(){state.escort.jsonData=null;document.getElementById('json-zone').classList.remove('has-file');document.getElementById('json-files').innerHTML='';document.getElementById('json-preview').style.display='none';document.getElementById('json-inp').value='';state.platformDoctors=[...exDoctors];state.platformServices=[...exServices];state.platformGreen=[...exGreen];}
+function handleFileUp(e,ty){
+  var fs=Array.from(e.target.files),cid=ty==='lic'?'lic-files':ty==='med'?'med-files':'oth-files',zid=ty==='lic'?'lic-zone':ty==='med'?'med-zone':'oth-zone';
+  if(ty==='oth')state.escort.files.oth=[...state.escort.files.oth,...fs];else state.escort.files[ty]=fs[0];
+  var af=ty==='oth'?state.escort.files.oth:(state.escort.files[ty]?[state.escort.files[ty]]:[]);
+  document.getElementById(cid).innerHTML=af.map(function(f,i){return '<div class="file-tag">'+f.name+' <span class="remove" onclick="rmFile(\''+ty+'\','+i+')">×</span></div>';}).join('');
+  document.getElementById(zid).classList.add('has-file');
+}
+function rmFile(ty,i){
+  if(ty==='oth')state.escort.files.oth.splice(i,1);else state.escort.files[ty]=null;
+  var cid=ty==='lic'?'lic-files':ty==='med'?'med-files':'oth-files',zid=ty==='lic'?'lic-zone':ty==='med'?'med-zone':'oth-zone';
+  var af=ty==='oth'?state.escort.files.oth:(state.escort.files[ty]?[state.escort.files[ty]]:[]);
+  document.getElementById(cid).innerHTML=af.map(function(f,i){return '<div class="file-tag">'+f.name+' <span class="remove" onclick="rmFile(\''+ty+'\','+i+')">×</span></div>';}).join('');
+  if(af.length===0)document.getElementById(zid).classList.remove('has-file');
+}
+function escortSubmit(){
+  if(!state.escort.files.lic){toast('请上传营业执照','error');return;}
+  if(!state.escort.files.med){toast('请上传执业许可证','error');return;}
+  toast('提交成功！','success');setTimeout(function(){escortNextStep(4)},800);
+}
+
+// ===== SALES BOSS =====
+function switchSB(t,btn){
+  document.querySelectorAll('#page-sales-boss .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+  ['list','single','batch'].forEach(function(x){document.getElementById('sbtab-'+x).style.display=x===t?'':'none';});
+}
+function addSingleSales(){
+  var n=document.getElementById('s-name').value.trim(),p=document.getElementById('s-phone').value.trim(),w=document.getElementById('s-pwd').value.trim();
+  if(!n||!p||!w){toast('请填写完整','error');return;}
+  state.sb.people.push({name:n,phone:p,password:w,orders:0,status:'正常'});
+  document.getElementById('s-name').value='';document.getElementById('s-phone').value='';document.getElementById('s-pwd').value='';
+  toast(n+' 创建成功','success');refreshSB();
+}
+function handleBatchUp(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(ev){
+    try{var d=JSON.parse(ev.target.result);if(!Array.isArray(d))throw new Error();
+      state.sb.batch=d;document.getElementById('batch-zone').classList.add('has-file');
+      document.getElementById('batch-info').textContent='已识别 '+d.length+' 人';document.getElementById('batch-btn').style.display='';
+    }catch(er){toast('JSON格式错误，请参考教程中的模板格式','error');}
+  };r.readAsText(f);
+}
+function downloadBatchTemplate(){
+  var tpl=[{name:'张三',phone:'13800001111',password:'123456'},{name:'李四',phone:'13900002222',password:'123456'}];
+  var blob=new Blob([JSON.stringify(tpl,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sales_template.json';a.click();
+  URL.revokeObjectURL(a.href);toast('模板已下载，请按格式填写后上传','success');
+}
+function downloadEscortTemplate(){
+  var blob=new Blob([JSON.stringify(demoResData(),null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='escort_template.json';a.click();
+  URL.revokeObjectURL(a.href);toast('陪诊模板已下载，请按格式填写后上传','success');
+}
+function confirmBatch(){
+  state.sb.batch.forEach(function(d){state.sb.people.push({name:d.name,phone:d.phone,password:d.password||'123456',orders:0,status:'正常'});});
+  toast('批量创建 '+state.sb.batch.length+' 人成功','success');
+  state.sb.batch=[];document.getElementById('batch-zone').classList.remove('has-file');document.getElementById('batch-info').textContent='';document.getElementById('batch-btn').style.display='none';document.getElementById('batch-inp').value='';refreshSB();
+}
+function refreshSB(){
+  document.getElementById('sb-cnt').textContent=state.sb.people.length;
+  document.getElementById('sb-ocnt').textContent=state.sb.people.reduce(function(s,x){return s+(x.orders||0)},0);
+  var tb=document.getElementById('sales-tbody');
+  if(state.sb.people.length===0){tb.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">暂无，请注册</td></tr>';}
+  else{tb.innerHTML=state.sb.people.map(function(x,i){return '<tr><td>'+x.name+'</td><td>'+x.phone+'</td><td>'+x.orders+'</td><td><span class="tag tag-green">'+x.status+'</span></td><td><button class="btn btn-outline btn-sm" onclick="delSales('+i+')">删除</button></td></tr>';}).join('');}
+}
+function delSales(i){var n=state.sb.people[i].name;state.sb.people.splice(i,1);toast('已删除 '+n,'info');refreshSB();}
+
+// ===== PATIENT =====
+function resetPat(){
+  state.pat.order=null;state.pat.optIdx=null;
+  document.getElementById('pat-entry').style.display='';document.getElementById('pat-order').style.display='none';
+  document.getElementById('pat-auth').style.display='none';document.getElementById('pat-pay').style.display='none';document.getElementById('pat-done').style.display='none';
+  document.getElementById('pat-code').value='';
+}
+function patOpenOrder(){
+  var c=document.getElementById('pat-code').value.trim();if(!c){toast('请输入订单号','error');return;}
+  var o=state.orders.find(function(x){return x.id===c;});
+  if(!o){toast('未找到订单','error');return;}
+  state.pat.order=o;
+  document.getElementById('pat-entry').style.display='none';document.getElementById('pat-order').style.display='';
+  document.getElementById('pat-o-title').textContent='🎯 '+o.title;document.getElementById('pat-o-id').textContent='订单编号：'+o.id;
+  document.getElementById('pat-btn').disabled=true;
+  // Show fixed service & green
+  var fixed=document.getElementById('pat-fixed');
+  fixed.innerHTML=
+    '<div class="pat-fixed-item"><div class="pfi-icon" style="background:var(--gold-100)">📦</div><div class="pfi-info"><div class="pfi-name">'+o.service.name+'</div><div class="pfi-detail">'+o.service.desc+' · ⏱ '+o.service.dur+' · ¥'+o.service.price+'</div></div><span class="pfi-tag fixed">已确定</span></div>'+
+    '<div class="pat-fixed-item"><div class="pfi-icon" style="background:var(--green-light)">🚀</div><div class="pfi-info"><div class="pfi-name">'+o.green.name+'</div><div class="pfi-detail">'+o.green.hosp+' · ⏱ '+o.green.tag+' · ¥'+o.green.price+'</div></div><span class="pfi-tag fixed">已确定</span></div>';
+  // Doctor options
+  document.getElementById('pat-opts').innerHTML=o.doctors.map(function(d,i){return '<div class="option-radio" onclick="patSel('+i+')" id="popt-'+i+'"><div class="radio-indicator"></div><div class="opt-info"><div class="opt-name">'+d.name+'</div><div class="opt-detail">'+d.title+' · '+d.dept+' · '+d.hosp+' · '+d.grade+'</div></div></div>';}).join('');
+  state.pat.optIdx=null;window.scrollTo(0,0);
+}
+function patSel(i){
+  state.pat.optIdx=i;document.querySelectorAll('#pat-opts .option-radio').forEach(function(x){x.classList.remove('chosen');});
+  document.getElementById('popt-'+i).classList.add('chosen');document.getElementById('pat-btn').disabled=false;
+}
+function patConfirm(){if(state.pat.optIdx===null){toast('请先选择','error');return;}document.getElementById('pat-order').style.display='none';document.getElementById('pat-auth').style.display='';window.scrollTo(0,0);}
+function patSendSMS(){
+  var p=document.getElementById('pat-phone').value.trim();if(!p||p.length<11){toast('请输入正确手机号','error');return;}if(state.pat.smsOn)return;
+  state.pat.smsOn=true;var btn=document.getElementById('sms-btn'),t=60;btn.textContent=t+'s';btn.classList.add('counting');
+  state.pat.smsT=setInterval(function(){t--;if(t<=0){clearInterval(state.pat.smsT);state.pat.smsOn=false;btn.textContent='获取验证码';btn.classList.remove('counting');}else{btn.textContent=t+'s';}},1000);
+  state.pat.phone=p;toast('验证码已发送（演示：123456）','info');
+}
+function patAuthPay(){
+  var s=document.getElementById('pat-sms').value.trim();if(!s){toast('请输入验证码','error');return;}if(s!=='123456'){toast('验证码错误（演示：123456）','error');return;}
+  document.getElementById('pat-auth').style.display='none';document.getElementById('pat-pay').style.display='';
+  var o=state.pat.order,x=o.doctors[state.pat.optIdx];
+  document.getElementById('pay-amt').textContent='¥'+o.price;document.getElementById('pay-det').textContent=o.service.name+' · '+o.green.name+' · '+(x.dept||'')+' · '+(x.hosp||'');window.scrollTo(0,0);
+}
+function selPay(m){
+  document.querySelectorAll('.payment-method').forEach(function(x){x.classList.remove('active');});document.getElementById('pm-'+m).classList.add('active');state.pat.payMethod=m;
+}
+function patPay(){
+  toast('支付处理中...','info');
+  setTimeout(function(){
+    document.getElementById('pat-pay').style.display='none';document.getElementById('pat-done').style.display='';
+    document.getElementById('done-oid').textContent='订单编号：'+state.pat.order.id;state.pat.order.status='已支付';renderOrders();window.scrollTo(0,0);
+  },1500);
+}
+
+// ===== INIT =====
+renderDoctors();renderServices();renderGreen();
+console.log('🏥 陪诊通 · 紫金版已就绪 | 演示验证码：123456');
+</script>
+</body>
+</html>
